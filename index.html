@@ -5,23 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>我用 AI 做什么 — 栩童的 AI 使用全景</title>
 <style>
-:root { --bg: #faf9f6; --card: #fff; --ink: #2d2d2d; --muted: #6b7280; --line: #e5e7eb; --blue: #3b82f6; --green: #10b981; --amber: #f59e0b; --purple: #8b5cf6; --red: #ef4444; --pink: #ec4899; --teal: #14b8a6; --indigo: #6366f1; }
+:root { --bg: #faf9f6; --card: #fff; --ink: #2d2d2d; --muted: #6b7280; --line: #e5e7eb; --blue: #3b82f6; --green: #10b981; --amber: #f59e0b; --purple: #8b5cf6; --red: #ef4444; --pink: #ec4899; --teal: #14b8a6; }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.65;padding:30px 20px 60px;max-width:800px;margin:0 auto}
 header{text-align:center;margin-bottom:40px}
 header h1{font-size:30px;font-weight:900;margin-bottom:6px}
 header p{color:var(--muted);font-size:14px}
 h2{font-size:20px;font-weight:900;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-
-/* Category grid */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;position:relative}
-.cat .icon{font-size:28px;margin-bottom:6px;display:block}
-.cat .title{font-weight:900;font-size:15px;margin-bottom:4px}
-.cat .desc{font-size:13px;color:var(--muted);line-height:1.5}
-.cat.core{grid-column:1/-1;border-left:3px solid var(--blue);background:#f8faff}
-.cat.core .title{font-size:16px}
+h3{font-size:16px;font-weight:800;margin:24px 0 10px}
 
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-right:4px}
 .tag-blue{background:#dbeafe;color:#1d4ed8}
@@ -30,60 +21,40 @@ h2{font-size:20px;font-weight:900;margin:36px 0 14px;padding-bottom:6px;border-b
 .tag-purple{background:#ede9fe;color:#5b21b6}
 .tag-red{background:#fce7f3;color:#9d174d}
 .tag-teal{background:#ccfbf1;color:#115e59}
-.tag-indigo{background:#e0e7ff;color:#3730a3}
 
-/* Flow chart */
-.flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;padding:20px 0}
+.flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;padding:16px 0}
 .flow .step{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;text-align:center;min-width:80px;font-weight:800;font-size:13px}
 .flow .step .em{font-size:20px;display:block;margin-bottom:2px}
 .flow .arrow{font-size:18px;color:var(--muted);margin:0 2px}
 @media(max-width:600px){.flow{flex-direction:column;gap:6px}.flow .arrow{transform:rotate(90deg)}}
 
-/* Pie chart */
-.pie-wrap{display:flex;align-items:center;gap:24px;margin:16px 0;flex-wrap:wrap}
-.pie{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--blue) 0% 35%, var(--purple) 35% 55%, var(--green) 55% 70%, var(--amber) 70% 80%, var(--red) 80% 88%, var(--teal) 88% 100%);flex-shrink:0}
-.legend{font-size:13px}
-.legend div{margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
-
-/* Timeline */
-.timeline{display:flex;justify-content:space-between;margin:20px 0;gap:8px;flex-wrap:wrap}
-.timeline .step{flex:1;min-width:60px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 8px;font-size:12px;font-weight:800;position:relative}
-.timeline .step .em{font-size:22px;display:block;margin-bottom:4px}
-.timeline .step h4{font-size:12px;margin:0}
-.timeline .step p{font-size:10px;color:var(--muted);margin-top:2px}
-
-/* Before/After */
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
 @media(max-width:500px){.compare{grid-template-columns:1fr}}
 .compare .col{border-radius:10px;padding:18px}
 .compare .bad{background:#fef2f2;border:1px solid #fecaca}
 .compare .good{background:#f0fdf4;border:1px solid #bbf7d0}
 .compare .col h4{font-size:14px;font-weight:900;margin-bottom:6px}
+.compare .col p{font-size:13px}
 
-/* Stats row */
 .stats{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-align:center;flex:1;min-width:100px}
 .stat .num{font-size:26px;font-weight:900}
 .stat .label{font-size:11px;color:var(--muted);margin-top:2px}
 
-/* Tool badges */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .tool{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:800}
 
-/* Quote */
 .quote{background:#f8fafc;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--muted);font-style:italic}
 
-/* Fun section */
-.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-@media(max-width:500px){.fun-grid{grid-template-columns:1fr}}
-.fun-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
-.fun-card .emoji{font-size:32px;display:block;margin-bottom:4px}
-.fun-card .label{font-weight:800;font-size:14px}
-.fun-card .note{font-size:12px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card .icon{font-size:28px;margin-bottom:6px;display:block}
+.card .title{font-weight:900;font-size:15px;margin-bottom:4px}
+.card .desc{font-size:13px;color:var(--muted);line-height:1.5}
 
-code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
 .divider{height:1px;background:var(--line);margin:28px 0}
+code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
 </style>
 </head>
 <body>
@@ -93,58 +64,39 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
 <p>一个产品经理的 AI 使用全景 · 2026年7月</p>
 </header>
 
-<!-- 全景图 -->
+<!-- 一图概览 -->
 <h2>一图概览</h2>
-<div class="grid">
-  <div class="cat core">
+<div class="grid2">
+  <div class="card" style="grid-column:1/-1;border-left:3px solid var(--blue);background:#f8faff">
     <span class="icon">💼</span>
-    <div class="title">核心工作流</div>
+    <div class="title">核心工作</div>
     <div class="desc">
       <span class="tag tag-blue">竞品调研</span>
       <span class="tag tag-purple">用户访谈</span>
       <span class="tag tag-green">文档优化</span>
       <span class="tag tag-amber">交互原型</span>
       <span class="tag tag-red">运营图片</span>
-      <span class="tag tag-teal">内容文案</span>
-      <span class="tag tag-indigo">效率工具</span>
-      <span class="tag tag-blue">数据分析</span>
-      <span class="tag tag-purple">需求管理</span>
+      <span class="tag tag-teal">数据分析</span>
+      <span class="tag tag-blue">需求管理</span>
+      <span class="tag tag-purple">效率工具</span>
     </div>
   </div>
-  <div class="cat">
+  <div class="card">
     <span class="icon">🔧</span>
-    <div class="title">工具 & 基建</div>
-    <div class="desc">写 skill、做自动化脚本、搭建 Codex 代理服务器，让 AI 更好用</div>
+    <div class="title">效率工具开发</div>
+    <div class="desc">写 skill、做自动化脚本，让重复劳动自动化</div>
   </div>
-  <div class="cat">
+  <div class="card">
     <span class="icon">🛠️</span>
     <div class="title">电脑问题排查</div>
-    <div class="desc">Node 环境报错、磁盘写入异常、配置冲突——AI 做技术排查</div>
-  </div>
-  <div class="cat">
-    <span class="icon">🎲</span>
-    <div class="title">奇奇怪怪的事</div>
-    <div class="desc">旅游规划、八字算命、股票分析、用大白话理解新概念</div>
+    <div class="desc">Node 环境报错、磁盘异常、配置冲突——AI 做技术诊断</div>
   </div>
 </div>
 
-<!-- 工作流 -->
+<!-- 详情 -->
 <div class="divider"></div>
-<h2>核心工作流：AI 在我的日常里做什么</h2>
+<h2>逐个说</h2>
 
-<div class="flow">
-  <div class="step"><span class="em">🔍</span>竞品调研</div>
-  <div class="arrow">→</div>
-  <div class="step"><span class="em">📋</span>用户访谈</div>
-  <div class="arrow">→</div>
-  <div class="step"><span class="em">📝</span>文档优化</div>
-  <div class="arrow">→</div>
-  <div class="step"><span class="em">🎨</span>原型 & 图片</div>
-  <div class="arrow">→</div>
-  <div class="step"><span class="em">📊</span>数据 & 管理</div>
-</div>
-
-<!-- 竞品调研 -->
 <h3>1. 竞品调研</h3>
 <div class="flow">
   <div class="step"><span class="em">🎯</span>定锚点</div>
@@ -157,16 +109,13 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
   <div class="arrow">→</div>
   <div class="step"><span class="em">🔁</span>翻译成行动</div>
 </div>
-<div class="quote">"AI 拉完信息，我一条条判断'这个能不能用、为什么'。AI 没有业务判断力。"</div>
-
 <div class="stats">
   <div class="stat"><div class="num" style="color:var(--blue)">3</div><div class="label">调研类型</div></div>
   <div class="stat"><div class="num" style="color:var(--purple)">7</div><div class="label">份报告</div></div>
   <div class="stat"><div class="num" style="color:var(--green)">2000+</div><div class="label">行结构化输出</div></div>
 </div>
-<p style="font-size:13px;color:var(--muted)">→ MakerWorld 生态 / 某教育品牌社群 SOP / 淘宝详情页</p>
+<div class="quote">先定锚点（这份调研要回答什么决策问题），再让 AI 按框架拆解信息，最后我一条条判断「这个能不能用」。AI 拉信息，我做判断。</div>
 
-<!-- 用户访谈 -->
 <h3>2. 用户访谈：整理问卷 + 分析记录</h3>
 <div class="flow">
   <div class="step"><span class="em">📋</span>AI 设计提纲</div>
@@ -177,23 +126,20 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
   <div class="arrow">→</div>
   <div class="step"><span class="em">✅</span>我判断权重</div>
 </div>
-<div class="quote">"AI 帮我提取了所有反馈原文、按维度归类，但我需要自己判断：这条反馈是 30 个人的共识，还是 1 个人的偏好？AI 不分权重的。"</div>
-
 <div class="stats">
   <div class="stat"><div class="num" style="color:var(--blue)">30</div><div class="label">人</div></div>
   <div class="stat"><div class="num" style="color:var(--purple)">487</div><div class="label">分钟访谈</div></div>
   <div class="stat"><div class="num" style="color:var(--green)">2 天</div><div class="label">（原本 2 周）</div></div>
 </div>
+<div class="quote">AI 提取所有反馈原文、按维度归类。我判断：这条是 30 人的共识，还是 1 个人的偏好？AI 不分权重。</div>
 
-<!-- 文档优化 -->
 <h3>3. 优化文档结构，检查逻辑漏洞</h3>
 <div class="compare">
-  <div class="col bad"><h4>❌ 交给 AI 之前</h4><p style="font-size:13px">大段文字、逻辑跳跃、阅读体验差、老板看了想打回来</p></div>
-  <div class="col good"><h4>✅ AI 优化后</h4><p style="font-size:13px">结构化目录、结论先行、逻辑链完整、可读性提升</p></div>
+  <div class="col bad"><h4>❌ 交给 AI 之前</h4><p>大段文字、逻辑跳跃、阅读体验差、老板看了想打回来</p></div>
+  <div class="col good"><h4>✅ AI 优化后</h4><p>结构化目录、结论先行、逻辑链完整、可读性提升</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted)">AI 做：调整结构、检查逻辑断点、润色表达。我做：定义核心论点、判断优先级。</p>
+<p style="font-size:13px;color:var(--muted)">把要跟老板讨论的文档丢给 AI：「帮我看看有什么逻辑漏洞，客观告诉我怎么改，只给一个建议。」</p>
 
-<!-- 原型 -->
 <h3>4. 制作可交互的需求原型</h3>
 <div class="flow">
   <div class="step"><span class="em">💡</span>我描述需求</div>
@@ -205,60 +151,37 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
   <div class="step"><span class="em">🔗</span>链接发给团队</div>
 </div>
 <div class="tools">
-  <div class="tool"><span class="tag tag-green">发布</span> publish-html skill</div>
-  <div class="tool"><span class="tag tag-blue">同步</span> sync-lark-prototype</div>
-  <div class="tool"><span class="tag tag-purple">预览</span> GitHub Pages</div>
+  <div class="tool"><span class="tag tag-green">Publish</span> 一键发布到 GitHub Pages</div>
+  <div class="tool"><span class="tag tag-blue">Sync</span> 自动同步飞书 bot 发来的新版</div>
+  <div class="tool"><span class="tag tag-purple">Preview</span> 手机主屏幕全屏预览</div>
 </div>
+<p style="font-size:13px;color:var(--muted)">消息通知中心、造型库页面、下载页——都是 AI 写的 HTML，直接生成可交互原型，不用等设计出图。</p>
 
-<!-- 运营图片 -->
 <h3>5. 运营向图片 & 动画</h3>
 <div class="stats">
   <div class="stat"><div class="num" style="color:var(--pink)">SVG</div><div class="label">动画素材</div></div>
   <div class="stat"><div class="num" style="color:var(--amber)">GIF</div><div class="label">动图预览</div></div>
   <div class="stat"><div class="num" style="color:var(--teal)">PNG</div><div class="label">静态图</div></div>
 </div>
-<p style="font-size:13px;color:var(--muted)">Zometool 新星启航标题动画、新作品集动画、造型上新提示等各种运营向视觉素材</p>
+<p style="font-size:13px;color:var(--muted)">上新提示动画、新作品集封面、活动入口视觉——AI 出 SVG/CSS 动画，不需要设计师介入。</p>
 
-<!-- 内容文案 -->
-<h3>6. 生成内容文案</h3>
-<p style="font-size:14px">产品介绍、活动文案、Push 通知、详情页话术——AI 出草稿，我改关键信息。</p>
+<h3>6. 数据分析</h3>
+<p style="font-size:14px">飞书多维表格数据提取、漏斗分析、用户行为数据——AI 写查询脚本，我定义分析维度和判断结论。</p>
 
-<!-- 效率工具 -->
-<h3>7. 制作提高工作效率的工具</h3>
+<h3>7. 需求、版本、任务管理</h3>
+<p style="font-size:14px">PRD 展开、版本说明、功能盘点、任务拆解、验收标准——AI 做格式化和展开，我定范围和优先级。</p>
+
+<h3>8. 制作提高效率的工具</h3>
 <div class="tools">
   <div class="tool">📦 publish-html</div>
   <div class="tool">🔄 sync-lark-prototype</div>
-  <div class="tool">🔌 Codex 代理服务器</div>
   <div class="tool">🤖 Codex 自动化规则</div>
 </div>
-<p style="font-size:13px;color:var(--muted)">不是程序员，但 AI 帮我写了 shell 脚本、Node.js 代理、自动化配置——这些以前需要找开发帮忙的东西。</p>
+<p style="font-size:13px;color:var(--muted)">不是程序员，但 AI 帮我写了 shell 脚本、自动化配置——这些以前需要找开发帮忙的东西。</p>
 
-<!-- 数据分析 -->
-<h3>8. 数据分析</h3>
-<p style="font-size:14px">飞书多维表格数据处理、漏斗分析、用户行为数据提取——AI 写 SQL / Python 脚本，我定义分析维度和判断结论。</p>
-
-<!-- 需求管理 -->
-<h3>9. 需求、版本、任务管理</h3>
-<p style="font-size:14px">PRD 展开、版本说明整理、任务拆解、验收标准——AI 做格式化和展开，我定范围和优先级。</p>
-
-<!-- 工具优化 -->
-<h3>10. 挖掘优化 AI 客户端使用体验的软件</h3>
-<p style="font-size:14px">深入研究 Codex 插件市场、配置文件、本地化设置，持续优化 AI 工具的日常使用体验。</p>
-
-<!-- 电脑问题 -->
-<h3>11. 解决电脑异常问题</h3>
-<div class="quote">"Codex 日志文件持续高频写入磁盘，可能损坏硬盘——AI 帮我排查到根因是 TRACE 级别日志，给出了备份+修复方案。"</div>
-<p style="font-size:13px;color:var(--muted)">Node 环境报错、npm 依赖冲突、配置损坏——以前这些要查半天 StackOverflow，现在直接问 AI。</p>
-
-<!-- 奇奇怪怪 -->
-<div class="divider"></div>
-<h2>12. 奇奇怪怪的事情</h2>
-<div class="fun-grid">
-  <div class="fun-card"><span class="emoji">✈️</span><div class="label">旅游规划</div><div class="note">行程安排、预算估算、景点推荐</div></div>
-  <div class="fun-card"><span class="emoji">🔮</span><div class="label">八字算命 · 面相分析</div><div class="note">传统文化 × AI 知识库</div></div>
-  <div class="fun-card"><span class="emoji">📈</span><div class="label">分析股票</div><div class="note">紫苏叶原理选股、A 股市场分析</div></div>
-  <div class="fun-card"><span class="emoji">👵</span><div class="label">用太奶能听懂的大白话</div><div class="note">把复杂概念翻译成人话</div></div>
-</div>
+<h3>9. 解决电脑异常问题</h3>
+<div class="quote">Codex 日志文件持续高频写入磁盘，可能损坏硬盘——AI 帮我排查到根因是 TRACE 级别日志，给出了备份+修复方案。</div>
+<p style="font-size:13px;color:var(--muted)">Node 环境报错、npm 依赖冲突、配置损坏——以前查半天 StackOverflow，现在直接问 AI。</p>
 
 <!-- 工具链 -->
 <div class="divider"></div>
@@ -269,14 +192,13 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
   <div class="tool"><span class="tag tag-green">转录</span> 飞书妙记</div>
   <div class="tool"><span class="tag tag-amber">表格</span> 飞书多维表格</div>
   <div class="tool"><span class="tag tag-teal">文档</span> 飞书文档</div>
-  <div class="tool"><span class="tag tag-red">代理</span> 自建 Codex 代理</div>
 </div>
 
 <!-- 核心理念 -->
 <div class="divider"></div>
 <h2>一句话总结</h2>
 <div class="quote" style="font-size:16px;color:var(--ink);font-weight:800;border-left-color:var(--green);background:#f0fdf4">
-  "AI 帮我做 80% 的体力活，我做 20% 的决策活。<br>AI 不会替产品经理思考，但它让想清楚的人快 5 倍。"
+  AI 帮我做 80% 的体力活，我做 20% 的决策活。<br>AI 不会替产品经理思考，但它让想清楚的人快 5 倍。
 </div>
 
 </body>
