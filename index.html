@@ -54,6 +54,10 @@ h3{font-size:16px;font-weight:800;margin:24px 0 10px}
 .card .desc{font-size:13px;color:var(--muted);line-height:1.5}
 
 .divider{height:1px;background:var(--line);margin:28px 0}
+.img-row{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}
+.img-card{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:center}
+.img-card img{width:100%;height:auto;display:block}
+.img-card .caption{font-size:11px;color:var(--muted);padding:6px 8px}
 code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
 </style>
 </head>
@@ -158,12 +162,26 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:13px}
 <p style="font-size:13px;color:var(--muted)">消息通知中心、造型库页面、下载页——都是 AI 写的 HTML，直接生成可交互原型，不用等设计出图。</p>
 
 <h3>5. 运营向图片 & 动画</h3>
-<div class="stats">
-  <div class="stat"><div class="num" style="color:var(--pink)">SVG</div><div class="label">动画素材</div></div>
-  <div class="stat"><div class="num" style="color:var(--amber)">GIF</div><div class="label">动图预览</div></div>
-  <div class="stat"><div class="num" style="color:var(--teal)">PNG</div><div class="label">静态图</div></div>
+<div class="tools">
+  <div class="tool"><span class="tag tag-red">SVG</span> AI 生成矢量动画</div>
+  <div class="tool"><span class="tag tag-amber">GIF</span> 动图预览</div>
+  <div class="tool"><span class="tag tag-teal">PNG</span> 静态图</div>
 </div>
-<p style="font-size:13px;color:var(--muted)">上新提示动画、新作品集封面、活动入口视觉——AI 出 SVG/CSS 动画，不需要设计师介入。</p>
+<div class="img-row">
+  <div class="img-card">
+    <img src="images/zometool-new-collection-preview-crop.png" alt="新作品集封面" />
+    <div class="caption">新作品集入口封面</div>
+  </div>
+  <div class="img-card">
+    <img src="images/zometool-new-collection-animation-preview.gif" alt="上新提示动画" />
+    <div class="caption">「新星启航」上新提示动画</div>
+  </div>
+  <div class="img-card">
+    <img src="images/zometool-new-work-preview.png" alt="新作品展示" />
+    <div class="caption">新作品展示页面</div>
+  </div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px">AI 出 SVG/CSS 动画，不需要设计师介入。</p>
 
 <h3>6. 数据分析</h3>
 <p style="font-size:14px">飞书多维表格数据提取、漏斗分析、用户行为数据——AI 写查询脚本，我定义分析维度和判断结论。</p>
